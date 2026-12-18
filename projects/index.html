@@ -64,6 +64,28 @@
 
         <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
+            <div class="proj-card p-8" data-domain="mlops">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] font-mono py-1 px-3 bg-teal-500/10 text-teal-400 border border-teal-500/20 rounded">Employee → enterprise view</span>
+                    <span class="text-[10px] font-mono text-slate-500 uppercase">Hybrid Workplace</span>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Connected Workplace — Syneos Health</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">Badge swipes sat in a security system and reporting lines lived in Workday, so leaders had no clear view of who came into the office, and manual attendance reports were slow and hard to trust. I built Connected Workplace to join the two: a nightly pipeline turns swipes into days on site mapped to the reporting hierarchy, and after Microsoft sign-in each person sees <strong class="text-slate-200">their own record, their team, or the whole company</strong>. I also built the AKS delivery pipeline, so <strong class="text-slate-200">every release is repeatable, approved, and can be rolled back</strong>.</p>
+                <ul class="text-slate-400 text-sm space-y-1 mb-6 list-disc list-inside marker:text-slate-600">
+                    <li>Role-based views — employee, manager, leader, and no-code admin settings</li>
+                    <li>Nightly Kubernetes CronJob joining badge data and Workday</li>
+                    <li>One Helm chart configured for dev, stage, and prod in separate namespaces</li>
+                    <li>GitHub Actions CI/CD — auto-deploy to dev, approval-gated stage and prod</li>
+                    <li>Atomic Helm upgrades; the same tested image promoted without rebuilds</li>
+                    <li>Ships to a private cluster and registry through a self-hosted runner</li>
+                    <li>No secrets in code — OIDC, workload identity, Key Vault CSI</li>
+                    <li>Entra SSO, non-root containers, read-only filesystem</li>
+                </ul>
+                <div class="flex flex-wrap gap-2">
+                    <span class="stack-pill">React + TypeScript</span><span class="stack-pill">FastAPI</span><span class="stack-pill">SQL Server</span><span class="stack-pill">Entra SSO</span><span class="stack-pill">Azure AKS</span><span class="stack-pill">Helm</span><span class="stack-pill">GitHub Actions</span><span class="stack-pill">Key Vault</span><span class="stack-pill">Traefik Gateway API</span>
+                </div>
+            </div>
+
             <div class="proj-card p-8" data-domain="genai">
                 <div class="flex justify-between items-start mb-4">
                     <span class="text-[10px] font-mono py-1 px-3 bg-teal-500/10 text-teal-400 border border-teal-500/20 rounded">↓ 85% manual review</span>
