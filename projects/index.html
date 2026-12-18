@@ -255,9 +255,17 @@
                     <span class="text-[10px] font-mono text-slate-500 uppercase text-right">FinTech · Apr 2023 – Nov 2023</span>
                 </div>
                 <h3 class="text-xl font-bold mb-3">VKYC Next-Gen Platform</h3>
-                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">Video verification featuring OCR for identification documents and biometric liveness detection. <strong class="text-slate-200">10K+ daily verifications</strong>.</p>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">Banks had to onboard customers remotely, but manual video KYC was slow and open to forged documents and spoofed faces. I architected an AI-driven Video KYC platform that reads identity documents, checks they are genuine, and confirms a live person is on camera, handling <strong class="text-slate-200">10K+ daily verifications</strong> securely on-premise.</p>
+                <ul class="text-slate-400 text-sm space-y-1 mb-6 list-disc list-inside marker:text-slate-600">
+                    <li>Aadhaar and PAN extraction with LayoutLM and visual Q&amp;A</li>
+                    <li>Document authenticity checks via template matching in Milvus</li>
+                    <li>Liveness detection — head movement and eye blink (MediaPipe, DeepFace)</li>
+                    <li>Address parsing and signature verification</li>
+                    <li>Secure FastAPI services with JWT auth, MongoDB, and MinIO</li>
+                    <li>Dockerized microservices deployed on-premise</li>
+                </ul>
                 <div class="flex flex-wrap gap-2">
-                    <span class="stack-pill">LayoutLMV2</span><span class="stack-pill">MediaPipe</span><span class="stack-pill">Milvus</span><span class="stack-pill">PyTorch</span>
+                    <span class="stack-pill">LayoutLMv2</span><span class="stack-pill">MediaPipe</span><span class="stack-pill">DeepFace</span><span class="stack-pill">Milvus</span><span class="stack-pill">FastAPI</span><span class="stack-pill">Docker</span>
                 </div>
             </div>
 
@@ -267,9 +275,14 @@
                     <span class="text-[10px] font-mono text-slate-500 uppercase text-right">CRM · Apr 2023 – Jul 2024</span>
                 </div>
                 <h3 class="text-xl font-bold mb-3">ChatBotNext — CRM Chatbot</h3>
-                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">Rasa-based enterprise chatbot for <strong class="text-slate-200">300+ concurrent users</strong>. Support tickets reduced by 40%.</p>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">Raising a ticket meant finding the right department and waiting on manual triage, so simple requests piled up. I built a multi-domain Rasa chatbot with a WhatsApp interface that raises and routes tickets automatically, serving <strong class="text-slate-200">300+ concurrent users</strong> and cutting <strong class="text-slate-200">support tickets by 40%</strong>.</p>
+                <ul class="text-slate-400 text-sm space-y-1 mb-6 list-disc list-inside marker:text-slate-600">
+                    <li>Rule-based Rasa bot trainable across multiple domains</li>
+                    <li>WhatsApp interface for automated ticket raising</li>
+                    <li>Routing to the right department without manual triage</li>
+                </ul>
                 <div class="flex flex-wrap gap-2">
-                    <span class="stack-pill">Rasa NLU</span><span class="stack-pill">MongoDB</span><span class="stack-pill">Docker</span>
+                    <span class="stack-pill">Rasa NLU</span><span class="stack-pill">WhatsApp</span><span class="stack-pill">MongoDB</span><span class="stack-pill">Docker</span>
                 </div>
             </div>
 
@@ -279,7 +292,14 @@
                     <span class="text-[10px] font-mono text-slate-500 uppercase text-right">Mapping · Jun 2022 – Dec 2022</span>
                 </div>
                 <h3 class="text-xl font-bold mb-3">Privacy Keeper Vision Engine</h3>
-                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">YOLOv5 for real-time redaction of faces and license plates across <strong class="text-slate-200">5M+ images</strong>. Automated privacy compliance for mapping.</p>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">Before 360° street imagery could be published, every face and number plate had to be blurred, and that relied on manual review and licensed software. I built an in-house YOLOv5 privacy engine that redacts them automatically across <strong class="text-slate-200">5M+ images</strong>, cutting <strong class="text-slate-200">manual redaction effort by 90%</strong> and speeding up publishing.</p>
+                <ul class="text-slate-400 text-sm space-y-1 mb-6 list-disc list-inside marker:text-slate-600">
+                    <li>Fine-tuned YOLOv5 for faces and number plates in high-res street imagery</li>
+                    <li>Confidence tuning with adaptive blur and masking</li>
+                    <li>Optimised large-scale batch inference</li>
+                    <li>Tkinter desktop GUI with human-in-the-loop review and overrides</li>
+                    <li>Replaced licensed privacy software</li>
+                </ul>
                 <div class="flex flex-wrap gap-2">
                     <span class="stack-pill">YOLOv5</span><span class="stack-pill">MTCNN</span><span class="stack-pill">OpenCV</span><span class="stack-pill">GPU Opt</span>
                 </div>
@@ -291,7 +311,12 @@
                     <span class="text-[10px] font-mono text-slate-500 uppercase text-right">Logistics · Oct 2022 – Dec 2022</span>
                 </div>
                 <h3 class="text-xl font-bold mb-3">Indian Address NER Parser</h3>
-                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">Custom spaCy NER trained on 500K+ Indian address datasets. Supporting delivery and logistics optimisation at scale.</p>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">Indian addresses are free-form and inconsistent, so matching them to real locations was slow and unreliable. I built a custom spaCy NER model trained on <strong class="text-slate-200">500K+ labelled Indian addresses</strong> that pulls out each geo-address entity, giving delivery and logistics systems fast, precise matches.</p>
+                <ul class="text-slate-400 text-sm space-y-1 mb-6 list-disc list-inside marker:text-slate-600">
+                    <li>Custom-labelled training data in geo-address format</li>
+                    <li>High-precision entity extraction from raw address text</li>
+                    <li>Exact entity matching that sharply reduced database search time</li>
+                </ul>
                 <div class="flex flex-wrap gap-2">
                     <span class="stack-pill">spaCy</span><span class="stack-pill">NER</span><span class="stack-pill">Geocoding</span>
                 </div>
@@ -303,9 +328,16 @@
                     <span class="text-[10px] font-mono text-slate-500 uppercase text-right">Mapping · Oct 2019 – Jan 2022</span>
                 </div>
                 <h3 class="text-xl font-bold mb-3">TSDR — Traffic Sign Detection</h3>
-                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">Production CV system for 100+ traffic sign categories from 1M+ street images. Reduced manual review by <strong class="text-slate-200">80%</strong>.</p>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">The data team identified driver alerts in street survey imagery by hand, which was slow across 1M+ images. I built a production computer-vision system that classifies <strong class="text-slate-200">100+ traffic sign categories</strong> automatically, cutting <strong class="text-slate-200">data team effort by 80%</strong> and speeding up analysis.</p>
+                <ul class="text-slate-400 text-sm space-y-1 mb-6 list-disc list-inside marker:text-slate-600">
+                    <li>Fine-tuned ResNet-50 CNN in TensorFlow/Keras</li>
+                    <li>End-to-end pipeline — preprocessing, augmentation, validation</li>
+                    <li>Flask REST APIs for real-time predictions</li>
+                    <li>Results stored in PostgreSQL for analytics</li>
+                    <li>Batch and on-demand inference at scale</li>
+                </ul>
                 <div class="flex flex-wrap gap-2">
-                    <span class="stack-pill">TensorFlow</span><span class="stack-pill">Keras</span><span class="stack-pill">CNN</span>
+                    <span class="stack-pill">TensorFlow</span><span class="stack-pill">Keras</span><span class="stack-pill">ResNet-50</span><span class="stack-pill">Flask</span><span class="stack-pill">PostgreSQL</span>
                 </div>
             </div>
 
