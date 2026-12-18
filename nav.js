@@ -385,8 +385,38 @@ function initFaqAccordion() {
     });
 }
 
+// Project counts: every element with data-count="projects" (all cards) or
+// data-count="prod" (cards without data-stage="poc") is filled from the
+// cards on the Projects page, so adding a card updates every page.
+// The number written in the HTML stays as the fallback if the fetch fails.
+function applyProjectCounts(doc) {
+    const cards = doc.querySelectorAll('.proj-card');
+    if (!cards.length) return;
+    const counts = {
+        projects: cards.length,
+        prod: doc.querySelectorAll('.proj-card:not([data-stage="poc"])').length,
+    };
+    document.querySelectorAll('[data-count]').forEach(el => {
+        const n = counts[el.dataset.count];
+        if (n !== undefined) el.textContent = n;
+    });
+}
+
+function initProjectCounts() {
+    if (!document.querySelector('[data-count]')) return;
+    if (document.querySelector('.proj-card')) {
+        applyProjectCounts(document);
+        return;
+    }
+    fetch('/projects/')
+        .then(res => (res.ok ? res.text() : Promise.reject(res.status)))
+        .then(html => applyProjectCounts(new DOMParser().parseFromString(html, 'text/html')))
+        .catch(() => {});
+}
+
 function initPage() {
     injectPageMeta();
+    initProjectCounts();
     injectNav();
     injectFooter();
     initFilterButtons();
