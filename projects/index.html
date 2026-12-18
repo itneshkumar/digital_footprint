@@ -249,6 +249,40 @@
                 </div>
             </div>
 
+            <div class="proj-card p-8" data-domain="genai">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] font-mono py-1 px-3 bg-teal-500/10 text-teal-400 border border-teal-500/20 rounded">500 PDFs searchable</span>
+                    <span class="text-[10px] font-mono text-slate-500 uppercase text-right">Customer Support · Aug 2023 – Dec 2023</span>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Customer Support RAG System</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">Answers to customer questions were buried across hundreds of product and policy documents, so support teams lost time searching. I built a RAG-based support system that finds the right context and answers customer questions directly from <strong class="text-slate-200">500 PDF documents</strong>, giving faster, consistent responses.</p>
+                <ul class="text-slate-400 text-sm space-y-1 mb-6 list-disc list-inside marker:text-slate-600">
+                    <li>Ingestion and indexing of 500 PDF documents</li>
+                    <li>Retrieval of relevant context for each question</li>
+                    <li>Grounded answers drawn from the source documents</li>
+                </ul>
+                <div class="flex flex-wrap gap-2">
+                    <span class="stack-pill">RAG</span><span class="stack-pill">LangChain</span><span class="stack-pill">Vector DB</span>
+                </div>
+            </div>
+
+            <div class="proj-card p-8" data-domain="nlp">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] font-mono py-1 px-3 bg-teal-500/10 text-teal-400 border border-teal-500/20 rounded">Live agent assist</span>
+                    <span class="text-[10px] font-mono text-slate-500 uppercase text-right">Customer Care · Aug 2023 – Sep 2023</span>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Agent Assist — Sentiment &amp; Answer Recommender</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">Customer care agents had to read the mood of a chat and recall past answers while the customer waited. I built an NLP service that <strong class="text-slate-200">recommends replies from previous chats</strong> and <strong class="text-slate-200">scores customer sentiment</strong> in real time, so agents respond faster and spot frustrated customers early.</p>
+                <ul class="text-slate-400 text-sm space-y-1 mb-6 list-disc list-inside marker:text-slate-600">
+                    <li>Answer recommendation based on previous chat history</li>
+                    <li>Sentiment detection from live chat text</li>
+                    <li>Served as an API for the customer care console</li>
+                </ul>
+                <div class="flex flex-wrap gap-2">
+                    <span class="stack-pill">NLP</span><span class="stack-pill">Sentiment Analysis</span><span class="stack-pill">Python</span>
+                </div>
+            </div>
+
             <div class="proj-card p-8" data-domain="cv">
                 <div class="flex justify-between items-start mb-4">
                     <span class="text-[10px] font-mono py-1 px-3 bg-teal-500/10 text-teal-400 border border-teal-500/20 rounded">98.8% verification</span>
@@ -324,6 +358,23 @@
 
             <div class="proj-card p-8" data-domain="cv">
                 <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] font-mono py-1 px-3 bg-teal-500/10 text-teal-400 border border-teal-500/20 rounded">Real-time detection</span>
+                    <span class="text-[10px] font-mono text-slate-500 uppercase text-right">Mapping · Feb 2022 – May 2022</span>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Brand Billboard Detection &amp; Recognition</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">Tracking where brand billboards appear on Indian streets meant reviewing images by hand. I built a YOLOv5 detection system trained on Indian street data that <strong class="text-slate-200">identifies brand billboards in images and live webcam feeds</strong>, ready to plug into monitoring and analytics systems.</p>
+                <ul class="text-slate-400 text-sm space-y-1 mb-6 list-disc list-inside marker:text-slate-600">
+                    <li>YOLOv5 model trained on an Indian street dataset</li>
+                    <li>Detection on images and real-time webcam feeds</li>
+                    <li>Pipeline optimised for real-time performance</li>
+                </ul>
+                <div class="flex flex-wrap gap-2">
+                    <span class="stack-pill">YOLOv5</span><span class="stack-pill">OpenCV</span><span class="stack-pill">PyTorch</span>
+                </div>
+            </div>
+
+            <div class="proj-card p-8" data-domain="cv">
+                <div class="flex justify-between items-start mb-4">
                     <span class="text-[10px] font-mono py-1 px-3 bg-teal-500/10 text-teal-400 border border-teal-500/20 rounded">96.8% accuracy</span>
                     <span class="text-[10px] font-mono text-slate-500 uppercase text-right">Mapping · Oct 2019 – Jan 2022</span>
                 </div>
@@ -338,6 +389,74 @@
                 </ul>
                 <div class="flex flex-wrap gap-2">
                     <span class="stack-pill">TensorFlow</span><span class="stack-pill">Keras</span><span class="stack-pill">ResNet-50</span><span class="stack-pill">Flask</span><span class="stack-pill">PostgreSQL</span>
+                </div>
+            </div>
+
+            <div class="proj-card p-8" data-domain="nlp">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] font-mono py-1 px-3 bg-teal-500/10 text-teal-400 border border-teal-500/20 rounded">Real-time speech</span>
+                    <span class="text-[10px] font-mono text-slate-500 uppercase text-right">Navigation · Sep 2019 – Sep 2020</span>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Map Instruction to Audio</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">Drivers can't safely read turn-by-turn text while on the road. I built a system that turns map instructions into <strong class="text-slate-200">natural, real-time spoken guidance</strong> using a pre-trained Tacotron model, so navigation can be followed by ear.</p>
+                <ul class="text-slate-400 text-sm space-y-1 mb-6 list-disc list-inside marker:text-slate-600">
+                    <li>Pre-trained Tacotron model for natural, clear speech</li>
+                    <li>Pipeline converting map instructions to audio</li>
+                    <li>Real-time delivery of navigation guidance</li>
+                </ul>
+                <div class="flex flex-wrap gap-2">
+                    <span class="stack-pill">Tacotron</span><span class="stack-pill">Text-to-Speech</span><span class="stack-pill">Python</span>
+                </div>
+            </div>
+
+            <div class="proj-card p-8" data-domain="cv">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] font-mono py-1 px-3 bg-teal-500/10 text-teal-400 border border-teal-500/20 rounded">4 land classes</span>
+                    <span class="text-[10px] font-mono text-slate-500 uppercase text-right">Geospatial · Jan 2019 – Sep 2019</span>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Satellite Image Segmentation</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">Mapping roads, buildings, vegetation and water from satellite imagery by hand was slow. I built a UNet segmentation model that <strong class="text-slate-200">classifies satellite imagery into roads, building footprints, vegetation and water bodies</strong>, producing accurate maps for downstream geospatial analysis.</p>
+                <ul class="text-slate-400 text-sm space-y-1 mb-6 list-disc list-inside marker:text-slate-600">
+                    <li>UNet model for multi-class segmentation</li>
+                    <li>ArcGIS annotations converted into masked training tiles</li>
+                    <li>GDAL geo-alignment for precise spatial mapping</li>
+                    <li>Training, deployment and monitoring</li>
+                </ul>
+                <div class="flex flex-wrap gap-2">
+                    <span class="stack-pill">UNet</span><span class="stack-pill">GDAL</span><span class="stack-pill">ArcGIS</span><span class="stack-pill">Python</span>
+                </div>
+            </div>
+
+            <div class="proj-card p-8" data-domain="mlops">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] font-mono py-1 px-3 bg-teal-500/10 text-teal-400 border border-teal-500/20 rounded">80% accuracy</span>
+                    <span class="text-[10px] font-mono text-slate-500 uppercase text-right">Automotive · Nov 2018 – Jan 2019</span>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Car Valuation App</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">Used-car buyers and sellers rarely know what a fair price is. I built and deployed a car valuation app that <strong class="text-slate-200">predicts fair used-car prices</strong> with Support Vector Regression, reaching <strong class="text-slate-200">80% accuracy</strong> on a Kaggle dataset to support trustworthy trades.</p>
+                <ul class="text-slate-400 text-sm space-y-1 mb-6 list-disc list-inside marker:text-slate-600">
+                    <li>Support Vector Regression price model</li>
+                    <li>Built in Python on a Kaggle dataset</li>
+                    <li>Deployed as a web app on Heroku</li>
+                </ul>
+                <div class="flex flex-wrap gap-2">
+                    <span class="stack-pill">Python</span><span class="stack-pill">Scikit-Learn</span><span class="stack-pill">SVR</span><span class="stack-pill">Heroku</span>
+                </div>
+            </div>
+
+            <div class="proj-card p-8" data-domain="mlops">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] font-mono py-1 px-3 bg-teal-500/10 text-teal-400 border border-teal-500/20 rounded">90% accuracy</span>
+                    <span class="text-[10px] font-mono text-slate-500 uppercase text-right">Education · Oct 2018 – Nov 2018</span>
+                </div>
+                <h3 class="text-xl font-bold mb-3">International Admission Prediction</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">Students applying abroad struggle to judge their chances before spending on applications. I built and deployed a Random Forest model that <strong class="text-slate-200">predicts admission chances</strong> from GRE, TOEFL, CGPA and other factors with <strong class="text-slate-200">90% accuracy</strong>, giving applicants clear, actionable insight.</p>
+                <ul class="text-slate-400 text-sm space-y-1 mb-6 list-disc list-inside marker:text-slate-600">
+                    <li>Random Forest model on applicant profile features</li>
+                    <li>Proof of concept through to deployment</li>
+                </ul>
+                <div class="flex flex-wrap gap-2">
+                    <span class="stack-pill">Python</span><span class="stack-pill">Scikit-Learn</span><span class="stack-pill">Random Forest</span>
                 </div>
             </div>
 
