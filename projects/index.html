@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects — Itnesh Kumar</title>
-    <meta name="description" content="21 AI systems by Itnesh Kumar — healthcare claim adjudication, drug synthesis AI, agentic RAG, demand forecasting, VKYC, and Computer Vision for mapping at scale.">
+    <meta name="description" content="20 AI systems by Itnesh Kumar — healthcare claim adjudication, drug synthesis AI, agentic RAG, demand forecasting, VKYC, and Computer Vision for mapping at scale.">
     <meta property="og:title" content="Featured Projects — Itnesh Kumar">
-    <meta property="og:description" content="21 AI systems built and deployed across healthcare, clinical trials, pharma, FMCG, banking, workplace, and mapping.">
+    <meta property="og:description" content="20 AI systems built and deployed across healthcare, clinical trials, pharma, FMCG, banking, workplace, and mapping.">
     <meta property="og:type" content="website">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="../style.css">
@@ -22,7 +22,7 @@
         <div class="mb-12">
             <h2 class="text-xs font-mono text-teal-500 uppercase tracking-[0.3em] mb-4">Production Systems</h2>
             <h1 class="text-5xl font-bold mb-6">Featured <span class="text-slate-500 italic font-light">Projects</span></h1>
-            <p class="text-slate-400 text-lg max-w-2xl"><span data-count="projects">21</span> AI systems built and deployed across healthcare, clinical trials, pharma, FMCG, banking, workplace, and mapping.</p>
+            <p class="text-slate-400 text-lg max-w-2xl"><span data-count="projects">20</span> AI systems built and deployed across healthcare, clinical trials, pharma, FMCG, banking, workplace, and mapping.</p>
         </div>
 
         <div class="mb-12">
@@ -418,36 +418,22 @@
                 </div>
             </div>
 
-            <div class="proj-card p-8" data-domain="mlops" data-stage="poc">
+            <div class="proj-card p-8" data-domain="cv">
                 <div class="flex justify-between items-start mb-4">
-                    <span class="text-[10px] font-mono py-1 px-3 bg-teal-500/10 text-teal-400 border border-teal-500/20 rounded">80% accuracy</span>
-                    <span class="text-[10px] font-mono text-slate-500 uppercase text-right">Automotive · Nov 2018 – Jan 2019</span>
+                    <span class="text-[10px] font-mono py-1 px-3 bg-teal-500/10 text-teal-400 border border-teal-500/20 rounded">↓ 75% manual review</span>
+                    <span class="text-[10px] font-mono text-slate-500 uppercase text-right">Geospatial · Sep 2018 – Jan 2019</span>
                 </div>
-                <h3 class="text-xl font-bold mb-3">Car Valuation App</h3>
-                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">Used-car buyers and sellers rarely know what a fair price is. I built and deployed a car valuation app that <strong class="text-slate-200">predicts fair used-car prices</strong> with Support Vector Regression, reaching <strong class="text-slate-200">80% accuracy</strong> on a Kaggle dataset to support trustworthy trades.</p>
+                <h3 class="text-xl font-bold mb-3">Street-View Text Frame Classifier</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">Geospatial analysts reviewed Indian street-view bundles one frame at a time in ArcGIS to map points of interest, and about 75% of that effort went on blank streets with no text or signage. I built a self-service pipeline that sorts every frame into <strong class="text-slate-200">text_present and no_text folders</strong>, keeping each image's exact GPS coordinates, so analysts only review frames that matter, cutting <strong class="text-slate-200">manual review by ~75%</strong> with zero loss in location accuracy.</p>
                 <ul class="text-slate-400 text-sm space-y-1 mb-6 list-disc list-inside marker:text-slate-600">
-                    <li>Support Vector Regression price model</li>
-                    <li>Built in Python on a Kaggle dataset</li>
-                    <li>Deployed as a web app on Heroku</li>
+                    <li>Evaluated lightweight vision models and trained an RTCNN on Indian street-view data</li>
+                    <li>High-recall text vs. no-text classification, so valid POIs are never dropped</li>
+                    <li>Self-service batch job: upload raw bundles, get sorted folders back</li>
+                    <li>Deterministic EXIF GPS extraction and re-injection for every image</li>
+                    <li>End-to-end ownership, from model selection to the production pipeline</li>
                 </ul>
                 <div class="flex flex-wrap gap-2">
-                    <span class="stack-pill">Python</span><span class="stack-pill">Scikit-Learn</span><span class="stack-pill">SVR</span><span class="stack-pill">Heroku</span>
-                </div>
-            </div>
-
-            <div class="proj-card p-8" data-domain="mlops" data-stage="poc">
-                <div class="flex justify-between items-start mb-4">
-                    <span class="text-[10px] font-mono py-1 px-3 bg-teal-500/10 text-teal-400 border border-teal-500/20 rounded">90% accuracy</span>
-                    <span class="text-[10px] font-mono text-slate-500 uppercase text-right">Education · Oct 2018 – Nov 2018</span>
-                </div>
-                <h3 class="text-xl font-bold mb-3">International Admission Prediction</h3>
-                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">Students applying abroad struggle to judge their chances before spending on applications. I built and deployed a Random Forest model that <strong class="text-slate-200">predicts admission chances</strong> from GRE, TOEFL, CGPA and other factors with <strong class="text-slate-200">90% accuracy</strong>, giving applicants clear, actionable insight.</p>
-                <ul class="text-slate-400 text-sm space-y-1 mb-6 list-disc list-inside marker:text-slate-600">
-                    <li>Random Forest model on applicant profile features</li>
-                    <li>Proof of concept through to deployment</li>
-                </ul>
-                <div class="flex flex-wrap gap-2">
-                    <span class="stack-pill">Python</span><span class="stack-pill">Scikit-Learn</span><span class="stack-pill">Random Forest</span>
+                    <span class="stack-pill">RTCNN</span><span class="stack-pill">Python</span><span class="stack-pill">EXIF / GPS</span><span class="stack-pill">ArcGIS</span>
                 </div>
             </div>
 
