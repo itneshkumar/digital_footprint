@@ -121,9 +121,19 @@ function initFilterButtons() {
     const cards = Array.from(document.querySelectorAll('.proj-card'));
     if (!buttons.length || !cards.length) return;
 
-    const applyFilter = (filter) => {
+    // Each button belongs to a group (data-group, default "domain") that filters
+    // the card attribute of the same name (space-separated values allowed); a card
+    // shows when it matches every group.
+    const groupOf = btn => btn.dataset.group || 'domain';
+    const selected = {};
+    buttons.forEach(btn => {
+        const group = groupOf(btn);
+        if (!(group in selected) || btn.classList.contains('active')) selected[group] = btn.dataset.filter || 'all';
+    });
+
+    const applyFilter = () => {
         cards.forEach(card => {
-            const visible = filter === 'all' || card.dataset.domain === filter;
+            const visible = Object.entries(selected).every(([group, filter]) => filter === 'all' || (card.dataset[group] || '').split(' ').includes(filter));
             card.style.display = visible ? '' : 'none';
         });
     };
@@ -131,13 +141,14 @@ function initFilterButtons() {
     buttons.forEach(btn => {
         btn.addEventListener('click', (event) => {
             event.preventDefault();
-            buttons.forEach(b => b.classList.toggle('active', b === btn));
-            applyFilter(btn.dataset.filter || 'all');
+            const group = groupOf(btn);
+            buttons.filter(b => groupOf(b) === group).forEach(b => b.classList.toggle('active', b === btn));
+            selected[group] = btn.dataset.filter || 'all';
+            applyFilter();
         });
     });
 
-    const initial = buttons.find(btn => btn.classList.contains('active')) || buttons[0];
-    applyFilter(initial.dataset.filter || 'all');
+    applyFilter();
 }
 
 function initWorkExperienceFilters() {
