@@ -711,3 +711,19 @@ fieldset { border: 0; padding: 0; margin-left: 0; margin-right: 0; min-width: 0;
 }
 .date-chip input:checked + span .day, .slot-chip input:checked + span { color: #5eead4; }
 .date-chip input:focus-visible + span, .slot-chip input:focus-visible + span { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+
+/* Booking form: highlight fields that still need filling in */
+.form-input.field-missing { border-color: #fb7185; }
+fieldset.field-missing legend { color: #fb7185; }
+fieldset.field-missing .date-chip > span, fieldset.field-missing .slot-chip span { border-color: rgba(251, 113, 133, 0.6); }
+
+/* Footer "Book session" button, on every page */
+.footer-book {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.55rem 1.1rem; border-radius: 9999px;
+    background: #0d9488; color: #f0fdfa;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;
+    white-space: nowrap; transition: background-color 0.2s;
+}
+.footer-book:hover { background: #14b8a6; }

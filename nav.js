@@ -103,6 +103,7 @@ function renderFooter() {
                 <span>Email</span>
             </a>
         </div>
+        <a href="/contact/#book" class="footer-book">Book session →</a>
     </footer>`;
 }
 
@@ -466,13 +467,43 @@ function initBookingForm() {
         status.className = `text-sm mb-4 ${ok ? 'text-teal-400' : 'text-rose-400'}`;
     };
 
+    // Clear a field's highlight as soon as it is filled in.
+    form.addEventListener('input', e => {
+        const el = e.target.closest('fieldset') || e.target;
+        el.classList.remove('field-missing');
+        if (!form.querySelector('.field-missing')) error.classList.add('hidden');
+    });
+
     form.addEventListener('submit', async event => {
         event.preventDefault();
         status.classList.add('hidden');
-        if (!form.checkValidity()) {
+        // Name exactly what is missing, and highlight that part of the form.
+        form.querySelectorAll('.field-missing').forEach(el => el.classList.remove('field-missing'));
+        const checks = [
+            ['name', 'your name'],
+            ['email', 'a valid email'],
+            ['topic', "what you'd like help with"],
+            ['date', 'a weekend date'],
+            ['slot', 'a preferred time'],
+        ];
+        const missing = checks.filter(([name]) => {
+            const field = form.elements[name];
+            return field instanceof RadioNodeList ? !field.value : !field.checkValidity();
+        });
+        if (missing.length) {
+            const labels = missing.map(([, label]) => label);
+            const list = labels.length > 1 ? `${labels.slice(0, -1).join(', ')} and ${labels.at(-1)}` : labels[0];
+            error.textContent = `Please add ${list}.`;
             error.classList.remove('hidden');
-            const firstInvalid = form.querySelector(':invalid');
-            if (firstInvalid) firstInvalid.focus();
+            missing.forEach(([name]) => {
+                const field = form.elements[name];
+                const el = field instanceof RadioNodeList ? field[0].closest('fieldset') : field;
+                if (el) el.classList.add('field-missing');
+            });
+            const first = form.elements[missing[0][0]];
+            const target = first instanceof RadioNodeList ? first[0].closest('fieldset') : first;
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (!(first instanceof RadioNodeList)) first.focus({ preventScroll: true });
             return;
         }
         error.classList.add('hidden');
