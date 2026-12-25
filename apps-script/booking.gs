@@ -9,7 +9,7 @@
 
 const SITE_NAME = 'itnesh.com';
 const OWNER_EMAIL = 'itneshkumar@gmail.com'; // where booking requests are sent
-const LIMITS = { name: 100, email: 200, topic: 3000, date: 80, slot: 80, notes: 3000 };
+const LIMITS = { name: 100, email: 200, phone: 20, topic: 3000, date: 80, slot: 80, notes: 3000 };
 
 function doPost(e) {
   try {
@@ -24,13 +24,14 @@ function doPost(e) {
     });
 
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email);
-    if (!v.name || !emailOk || !v.topic || !v.date || !v.slot) {
+    if (!v.name || !emailOk || !v.phone || !v.topic || !v.date || !v.slot) {
       return reply_(false, 'Missing or invalid fields.');
     }
 
     const body = [
       `Name: ${v.name}`,
       `Email: ${v.email}`,
+      `Phone: ${v.phone}`,
       'Session: 1:1 Mentorship',
       '',
       'What they would like help with:',

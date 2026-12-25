@@ -513,12 +513,18 @@ function initBookingForm() {
         const checks = [
             ['name', 'your name'],
             ['email', 'a valid email'],
+            ['phone', 'a valid contact number'],
             ['topic', "what you'd like help with"],
             ['date', 'a weekend date'],
             ['slot', 'a preferred time'],
         ];
         const missing = checks.filter(([name]) => {
             const field = form.elements[name];
+            if (name === 'phone') {
+                // 7–15 digits; spaces, +, -, and brackets allowed.
+                const digits = field.value.replace(/\D/g, '').length;
+                return !/^\+?[\d\s()-]+$/.test(field.value.trim()) || digits < 7 || digits > 15;
+            }
             return field instanceof RadioNodeList ? !field.value : !field.checkValidity();
         });
         if (missing.length) {
@@ -555,6 +561,7 @@ function initBookingForm() {
                 body: JSON.stringify({
                     name: v('name'),
                     email: v('email'),
+                    phone: v('phone'),
                     topic: v('topic'),
                     date: v('date'),
                     slot: v('slot'),
