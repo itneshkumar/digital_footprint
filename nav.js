@@ -433,7 +433,7 @@ function initProjectCounts() {
 const BOOKING_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz4dTblbipXlHvgR-7dG873UTWHvNy73eIdtQ_P55x6P4HvAqR2LTokezwLdV-hS_8c/exec';
 
 // Fills the date picker with the next few Saturdays and Sundays (from today on).
-function renderWeekendDates(container, monthsAhead = 3) {
+function renderWeekendDates(container, monthsAhead = 60) {
     // A month calendar: only upcoming Saturdays and Sundays can be picked.
     // Every month is rendered once and the arrows only show/hide them, so the
     // chosen date stays selected while browsing.
