@@ -629,3 +629,85 @@ main { animation: page-fade-in 0.45s ease both; }
     color: white;
     transform: translateY(-2px);
 }
+
+/* Booking form (contact page) */
+.form-card {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid #334155;
+    border-radius: 20px;
+}
+.form-label { display: block; font-size: 0.875rem; font-weight: 600; color: #e2e8f0; margin-bottom: 0.5rem; }
+.form-label .optional { font-weight: 400; color: #64748b; }
+.form-input {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    color: #f8fafc;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-input::placeholder { color: #64748b; }
+.form-input:focus { outline: none; border-color: #0d9488; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.25); }
+textarea.form-input { resize: vertical; min-height: 7rem; }
+.session-chip {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(13, 148, 136, 0.1);
+    border: 1px solid rgba(13, 148, 136, 0.35);
+    color: #5eead4;
+    border-radius: 999px;
+    padding: 0.45rem 1rem;
+    font-size: 0.875rem;
+}
+
+/* Buttons */
+.btn-primary, .btn-ghost {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+.btn-primary { background: #0d9488; color: #f0fdfa; border: 1px solid #0d9488; }
+.btn-primary:hover { background: #14b8a6; border-color: #14b8a6; transform: translateY(-2px); }
+.btn-ghost { background: transparent; color: #e2e8f0; border: 1px solid #334155; }
+.btn-ghost:hover { border-color: #0d9488; color: #2dd4bf; transform: translateY(-2px); }
+.btn-primary:focus-visible, .btn-ghost:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 3px; }
+
+/* Weekend date picker + time slots (booking form) */
+fieldset { border: 0; padding: 0; margin-left: 0; margin-right: 0; min-width: 0; }
+.date-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 0.6rem; }
+.date-month { grid-column: 1 / -1; font-size: 0.7rem; font-family: ui-monospace, monospace; letter-spacing: 0.2em; text-transform: uppercase; color: #64748b; margin-top: 0.25rem; }
+.date-chip, .slot-chip { position: relative; cursor: pointer; }
+.date-chip input, .slot-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.date-chip > span {
+    display: flex; flex-direction: column; align-items: center; gap: 0;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 0.5rem 0.25rem;
+    transition: all 0.2s ease;
+}
+.date-chip .dow { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: #94a3b8; }
+.date-chip .day { font-size: 1.25rem; font-weight: 700; color: #f8fafc; line-height: 1.2; }
+.date-chip .mon { font-size: 0.7rem; color: #64748b; }
+.slot-chip span {
+    display: inline-block;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid #334155;
+    border-radius: 999px;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.875rem;
+    color: #cbd5e1;
+    transition: all 0.2s ease;
+}
+.date-chip:hover > span, .slot-chip:hover span { border-color: #0d9488; }
+.date-chip input:checked + span, .slot-chip input:checked + span {
+    background: rgba(13, 148, 136, 0.18);
+    border-color: #14b8a6;
+    box-shadow: 0 0 0 1px #14b8a6;
+}
+.date-chip input:checked + span .day, .slot-chip input:checked + span { color: #5eead4; }
+.date-chip input:focus-visible + span, .slot-chip input:focus-visible + span { outline: 2px solid #2dd4bf; outline-offset: 2px; }

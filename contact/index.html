@@ -9,7 +9,7 @@
     <meta property="og:description" content="Open to conversations, collaborations, and opportunities. Currently available for senior IC and lead AI roles.">
     <meta property="og:type" content="website">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style.css?v=4">
 </head>
 <body class="font-sans antialiased">
 
@@ -51,6 +51,66 @@
                 <strong class="text-teal-400 font-bold">Currently available</strong> for senior IC and lead roles from Q3 2026. Especially interested in AI platforms, enterprise GenAI, and teams shipping real production models.
             </p>
         </div>
+
+        <section id="book" class="mb-20 scroll-mt-24">
+            <h3 class="text-xs font-mono text-teal-500 uppercase tracking-[0.3em] mb-4">Book</h3>
+            <h2 class="text-4xl font-bold mb-4">Request a <span class="text-slate-500 italic font-light">mentorship session</span></h2>
+            <p class="text-slate-400 text-lg max-w-2xl mb-10">One-to-one guidance on AI careers, GenAI and RAG systems, ML in production, or moving into data science. Tell me what you're working on and when suits you, and I'll confirm a slot before anything is booked.</p>
+
+            <form id="booking-form" class="form-card p-6 md:p-10" novalidate>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="form-label" for="bk-name">Your name</label>
+                        <input class="form-input" id="bk-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required>
+                    </div>
+                    <div>
+                        <label class="form-label" for="bk-email">Email</label>
+                        <input class="form-input" id="bk-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <span class="form-label">Session</span>
+                    <span class="session-chip"><span class="w-2 h-2 rounded-full bg-teal-400"></span>1:1 Mentorship</span>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" for="bk-topic">What would you like help with?</label>
+                    <textarea class="form-input" id="bk-topic" name="topic" rows="4" placeholder="Where you are now, what you're stuck on, and what a good outcome from the session looks like." required></textarea>
+                </div>
+
+                <fieldset class="mb-6">
+                    <legend class="form-label">Pick a weekend date <span class="optional">(Saturdays and Sundays only)</span></legend>
+                    <div id="bk-dates" class="date-grid" role="radiogroup" aria-label="Upcoming weekend dates">
+                        <noscript><p class="text-sm text-slate-500">Turn on JavaScript to see available dates.</p></noscript>
+                    </div>
+                </fieldset>
+
+                <fieldset class="mb-6">
+                    <legend class="form-label">Preferred time <span class="optional">(IST)</span></legend>
+                    <div class="flex flex-wrap gap-3">
+                        <label class="slot-chip"><input type="radio" name="slot" value="Morning (9am–12pm IST)" required><span>Morning · 9am–12pm</span></label>
+                        <label class="slot-chip"><input type="radio" name="slot" value="Afternoon (12pm–4pm IST)"><span>Afternoon · 12pm–4pm</span></label>
+                        <label class="slot-chip"><input type="radio" name="slot" value="Evening (4pm–8pm IST)"><span>Evening · 4pm–8pm</span></label>
+                    </div>
+                </fieldset>
+
+                <div class="mb-8">
+                    <label class="form-label" for="bk-notes">Anything else? <span class="optional">(optional)</span></label>
+                    <textarea class="form-input" id="bk-notes" name="notes" rows="3" placeholder="Your current role, a CV or GitHub link, or anything worth reading beforehand."></textarea>
+                </div>
+
+                <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+
+                <p id="bk-error" class="text-sm text-rose-400 mb-4 hidden" role="alert">Please fill in your name, a valid email and what you'd like help with, and pick a weekend date and time.</p>
+                <p id="bk-status" class="text-sm mb-4 hidden" role="status" aria-live="polite"></p>
+
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <button type="submit" class="btn-primary">Send request <span aria-hidden="true">→</span></button>
+                    <p class="text-sm text-slate-500">I reply by email within 24–48 hours to confirm the slot.</p>
+                </div>
+            </form>
+        </section>
 
         <h3 class="text-xs font-mono text-slate-500 uppercase tracking-widest mb-8">Contact Channels</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
@@ -154,6 +214,6 @@
     </main>
     <div id="footer-root"></div>
 
-    <script src="../nav.js?v=2"></script>
+    <script src="../nav.js?v=6"></script>
 </body>
 </html>

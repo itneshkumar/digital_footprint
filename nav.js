@@ -425,8 +425,98 @@ function initProjectCounts() {
         .catch(() => {});
 }
 
+// Mentorship booking form (contact page): the site is static, so requests are
+// posted to a Google Apps Script web app in Itnesh's Google account, which
+// emails them to his Gmail. Script: apps-script/booking.gs.
+// Paste the web app URL (ends in /exec) below.
+const BOOKING_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz4dTblbipXlHvgR-7dG873UTWHvNy73eIdtQ_P55x6P4HvAqR2LTokezwLdV-hS_8c/exec';
+
+// Fills the date picker with the next few Saturdays and Sundays (from today on).
+function renderWeekendDates(container, weeks = 8) {
+    const fmt = (d, opts) => d.toLocaleDateString('en-GB', opts);
+    const day = new Date();
+    day.setHours(0, 0, 0, 0);
+    let html = '', month = '', first = true;
+    for (let count = 0; count < weeks * 2; day.setDate(day.getDate() + 1)) {
+        const dow = day.getDay();
+        if (dow !== 0 && dow !== 6) continue;
+        const thisMonth = fmt(day, { month: 'long', year: 'numeric' });
+        if (thisMonth !== month) { html += `<div class="date-month">${thisMonth}</div>`; month = thisMonth; }
+        const value = fmt(day, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        html += `<label class="date-chip"><input type="radio" name="date" value="${value}"${first ? ' required' : ''}>` +
+            `<span><span class="dow">${fmt(day, { weekday: 'short' })}</span><span class="day">${day.getDate()}</span>` +
+            `<span class="mon">${fmt(day, { month: 'short' })}</span></span></label>`;
+        first = false;
+        count++;
+    }
+    container.innerHTML = html;
+}
+
+function initBookingForm() {
+    const form = document.getElementById('booking-form');
+    if (!form) return;
+    const dates = document.getElementById('bk-dates');
+    if (dates) renderWeekendDates(dates);
+    const error = document.getElementById('bk-error');
+    const status = document.getElementById('bk-status');
+    const button = form.querySelector('button[type="submit"]');
+    const buttonLabel = button.innerHTML;
+    const showStatus = (text, ok) => {
+        status.textContent = text;
+        status.className = `text-sm mb-4 ${ok ? 'text-teal-400' : 'text-rose-400'}`;
+    };
+
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        status.classList.add('hidden');
+        if (!form.checkValidity()) {
+            error.classList.remove('hidden');
+            const firstInvalid = form.querySelector(':invalid');
+            if (firstInvalid) firstInvalid.focus();
+            return;
+        }
+        error.classList.add('hidden');
+        if (form.elements.botcheck.checked) return;
+        if (!BOOKING_SCRIPT_URL) {
+            showStatus('The booking form is not connected yet. Please email itneshkumar@gmail.com instead.', false);
+            return;
+        }
+
+        const v = name => form.elements[name].value.trim();
+        button.disabled = true;
+        button.textContent = 'Sending…';
+        try {
+            // text/plain keeps this a "simple" request, which Apps Script accepts from other sites.
+            const res = await fetch(BOOKING_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    name: v('name'),
+                    email: v('email'),
+                    topic: v('topic'),
+                    date: v('date'),
+                    slot: v('slot'),
+                    notes: v('notes'),
+                    botcheck: form.elements.botcheck.checked,
+                }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || data.success === false) throw new Error(data.message || res.status);
+            const firstName = v('name').split(' ')[0];
+            form.reset();
+            showStatus(`Thanks, ${firstName}! Your request is in. I'll email you within 24–48 hours to confirm the slot.`, true);
+        } catch (err) {
+            showStatus('Sorry, the request could not be sent. Please try again, or email itneshkumar@gmail.com.', false);
+        } finally {
+            button.disabled = false;
+            button.innerHTML = buttonLabel;
+        }
+    });
+}
+
 function initPage() {
     injectPageMeta();
+    initBookingForm();
     initProjectCounts();
     injectNav();
     injectFooter();
