@@ -433,24 +433,55 @@ function initProjectCounts() {
 const BOOKING_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz4dTblbipXlHvgR-7dG873UTWHvNy73eIdtQ_P55x6P4HvAqR2LTokezwLdV-hS_8c/exec';
 
 // Fills the date picker with the next few Saturdays and Sundays (from today on).
-function renderWeekendDates(container, weeks = 8) {
+function renderWeekendDates(container, monthsAhead = 3) {
+    // A month calendar: only upcoming Saturdays and Sundays can be picked.
+    // Every month is rendered once and the arrows only show/hide them, so the
+    // chosen date stays selected while browsing.
     const fmt = (d, opts) => d.toLocaleDateString('en-GB', opts);
-    const day = new Date();
-    day.setHours(0, 0, 0, 0);
-    let html = '', month = '', first = true;
-    for (let count = 0; count < weeks * 2; day.setDate(day.getDate() + 1)) {
-        const dow = day.getDay();
-        if (dow !== 0 && dow !== 6) continue;
-        const thisMonth = fmt(day, { month: 'long', year: 'numeric' });
-        if (thisMonth !== month) { html += `<div class="date-month">${thisMonth}</div>`; month = thisMonth; }
-        const value = fmt(day, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-        html += `<label class="date-chip"><input type="radio" name="date" value="${value}"${first ? ' required' : ''}>` +
-            `<span><span class="dow">${fmt(day, { weekday: 'short' })}</span><span class="day">${day.getDate()}</span>` +
-            `<span class="mon">${fmt(day, { month: 'short' })}</span></span></label>`;
-        first = false;
-        count++;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    let months = '', first = true;
+    for (let m = 0; m < monthsAhead; m++) {
+        const start = new Date(today.getFullYear(), today.getMonth() + m, 1);
+        const daysInMonth = new Date(start.getFullYear(), start.getMonth() + 1, 0).getDate();
+        const lead = (start.getDay() + 6) % 7; // Monday-first grid
+        let cells = '<span class="cal-blank"></span>'.repeat(lead);
+        for (let d = 1; d <= daysInMonth; d++) {
+            const day = new Date(start.getFullYear(), start.getMonth(), d);
+            const weekend = day.getDay() === 0 || day.getDay() === 6;
+            if (weekend && day >= today) {
+                const value = fmt(day, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+                cells += `<label class="cal-day" title="${value}"><input type="radio" name="date" value="${value}"${first ? ' required' : ''}><span>${d}</span></label>`;
+                first = false;
+            } else {
+                cells += `<span class="cal-off${day.getTime() === today.getTime() ? ' cal-today' : ''}">${d}</span>`;
+            }
+        }
+        months += `<div class="cal-month" data-month="${m}"${m ? ' hidden' : ''}>` +
+            `<div class="cal-head"><button type="button" class="cal-nav" data-step="-1" aria-label="Previous month"${m === 0 ? ' disabled' : ''}>‹</button>` +
+            `<span class="cal-title">${fmt(start, { month: 'long', year: 'numeric' })}</span>` +
+            `<button type="button" class="cal-nav" data-step="1" aria-label="Next month"${m === monthsAhead - 1 ? ' disabled' : ''}>›</button></div>` +
+            `<div class="cal-grid">${['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((w, i) => `<span class="cal-dow${i > 4 ? ' cal-wkd' : ''}">${w}</span>`).join('')}${cells}</div></div>`;
     }
-    container.innerHTML = html;
+    container.innerHTML = `<div class="calendar">${months}<p class="cal-picked">No date picked yet.</p></div>`;
+
+    const picked = container.querySelector('.cal-picked');
+    container.addEventListener('click', e => {
+        const nav = e.target.closest('.cal-nav');
+        if (!nav || nav.disabled) return;
+        const current = nav.closest('.cal-month');
+        const next = container.querySelector(`.cal-month[data-month="${+current.dataset.month + +nav.dataset.step}"]`);
+        if (!next) return;
+        current.hidden = true;
+        next.hidden = false;
+    });
+    container.addEventListener('change', e => {
+        if (e.target.name === 'date') picked.innerHTML = `Selected: <strong>${e.target.value}</strong>`;
+    });
+    container.closest('form')?.addEventListener('reset', () => {
+        picked.textContent = 'No date picked yet.';
+        container.querySelectorAll('.cal-month').forEach((el, i) => { el.hidden = i > 0; });
+    });
 }
 
 function initBookingForm() {
